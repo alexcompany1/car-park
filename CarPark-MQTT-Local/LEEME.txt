@@ -23,8 +23,7 @@ restablecen los estados recibidos del servidor.
 
 QUÉ SE VE MEJOR
 - Cuatro contadores: total, libres, ocupados y sin confirmar.
-- Marcadores P con distintivo verde (libre) o rojo (ocupado).
-- Sin líneas de colores sobre las calles: un marcador por tramo.
+- Marcadores P azules. Consulta el estado en la etiqueta del marcador o en la ficha.
 - Las 13 tarjetas con nombre de calle e identificador MQTT.
 - Resaltado de las tarjetas que acaban de cambiar.
 - Registro de los últimos seis cambios con hora, estado anterior y nuevo.

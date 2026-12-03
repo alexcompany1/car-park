@@ -2,12 +2,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
 import {readFile} from 'node:fs/promises';
-import {catalogo,validar,topicFor} from './ocupacion.mjs';
-import {opciones,mensaje} from './simulador.mjs';
-import {crearServidor} from './server.mjs';
+import {catalogo,validar,topicFor} from '../ocupacion.mjs';
+import {opciones,mensaje} from '../simulador.mjs';
+import {crearServidor} from '../server.mjs';
 const id=catalogo[0].id;
 test('El catálogo compartido coincide con los 13 tramos del mapa',async()=>{
- const html=await readFile(new URL('./public/index.html',import.meta.url),'utf8');
+ const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
  const data=JSON.parse(html.match(/const localSpots = (\[.*?\]);/s)[1]);
  assert.deepEqual(data,catalogo);assert.equal(catalogo.length,13);
  assert.equal(new Set(catalogo.map(s=>s.id)).size,13);

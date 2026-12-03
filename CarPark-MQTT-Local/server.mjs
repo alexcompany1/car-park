@@ -50,10 +50,6 @@ export function crearServidor(client) {
    res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
    res.end(JSON.stringify(snapshot()));return;
   }
-  if(path==='/CarPark-FUNCIONA/assets/rotulo-carpark.webp'){
-   try{const img=await readFile(new URL('../CarPark-FUNCIONA/assets/rotulo-carpark.webp',import.meta.url));res.writeHead(200,{'Content-Type':'image/webp'});res.end(img);}
-   catch{res.writeHead(404);res.end();}return;
-  }
   if(path==='/'||path==='/index.html'){
    try{const html=await readFile(new URL('./public/index.html',import.meta.url));res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'});res.end(html);}
    catch{res.writeHead(500);res.end('No se puede cargar index.html');}return;

@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.mjs",
     "simulador": "node simulador.mjs",
-    "test": "node --test verificar.mjs",
+    "test": "node --test",
     "dev": "node server.mjs"
   },
   "engines": {

@@ -47,15 +47,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #2b8cff;outline-offset:4p
 @media(prefers-reduced-motion:reduce){.tramo-tile.changed{animation:none}}
 
 
-/* Marcadores de aparcamiento: una ubicación por tramo, sin líneas superpuestas. */
-.parking-map-icon{background:transparent;border:0}
-.parking-pin{position:relative;display:grid;place-items:center;width:36px;height:36px;box-sizing:border-box;border:2px solid #fff;border-radius:11px;background:#123453;box-shadow:0 3px 9px #0b233b50;transition:box-shadow .18s}
-.parking-pin:after{content:'';position:absolute;left:12px;bottom:-6px;width:9px;height:9px;background:#123453;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);border-radius:0 0 3px 0;z-index:-1}
-.parking-pin-letter{font-family:Arial,sans-serif;font-size:23px;line-height:1;font-weight:800;color:#fff}
-.parking-pin-status{position:absolute;right:-6px;bottom:-4px;display:grid;place-items:center;width:19px;height:19px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;font:800 13px/1 Arial,sans-serif;box-shadow:0 1px 4px #0b233b35;background:#a97112;color:#fff}
-.parking-pin.available .parking-pin-status{background:#14854d}.parking-pin.unavailable .parking-pin-status{background:#d63d4b}.parking-pin.unconfirmed .parking-pin-status{background:#9b751b}
-.parking-pin.is-selected{box-shadow:0 0 0 4px #1278f84d,0 5px 14px #0b233b50}
-.parking-map-icon:focus{outline:0}.parking-map-icon:focus-visible .parking-pin{outline:3px solid #1278f8;outline-offset:4px}
+.parking-map-marker{background:transparent;border:0} .parking-map-p{display:grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:10px;background:#1278f8;color:#fff;font:800 19px/1 system-ui;box-shadow:0 2px 8px #0b1d3766;transition:transform .15s,background .15s} .parking-map-p.is-selected{background:#0b1d37;transform:scale(1.18);box-shadow:0 0 0 3px #1278f866,0 2px 8px #0b1d3766}
+.parking-map-marker:focus-visible .parking-map-p{outline:3px solid #1278f8;outline-offset:4px}
 .parking-tooltip{border:0;border-radius:9px;padding:9px 12px;color:#123453;font:600 12px system-ui;box-shadow:0 4px 15px #12345322}
 
 </style>
@@ -78,7 +71,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #2b8cff;outline-offset:4p
   <div class="shell hero-inner"><div class="hero-copy"><span class="eyebrow"><span class="pulse"></span> Tu aparcamiento, más fácil</span><h1>Encuentra aparcamiento en El Masnou.</h1><p>Consulta tramos de estacionamiento de El Masnou sobre el mapa. Consulta los datos del proyecto, que se actualizan automáticamente, o prueba los cambios con la demo visual.</p><div class="hero-actions"><a class="btn primary" href="#mapa">Ver mapa</a><a class="btn outline" href="#como-funciona">Cómo funciona</a></div><span class="demo-note">Tramos reales · Actualización automática · Simulación identificada</span></div></div>
  </section>
  <section class="shell app-section" id="mapa">
-  <div class="section-heading"><div><span class="section-overline">APARCAMIENTO INTELIGENTE</span><h2>El estado de cada tramo, de un vistazo</h2><p>Marcador P con ✓ verde: libre. Con × rojo: ocupado. El estado cambia automáticamente. Un tramo representa una parte de una calle.</p></div><div class="demo-pill">● El Masnou parquings</div></div>
+  <div class="section-heading"><div><span class="section-overline">APARCAMIENTO INTELIGENTE</span><h2>El estado de cada tramo, de un vistazo</h2><p>Selecciona un marcador P para consultar el estado del tramo. El estado se actualiza automáticamente. Un tramo representa una parte de una calle.</p></div><div class="demo-pill">● El Masnou parquings</div></div>
 <div class="demo-controls" aria-label="Modo de datos">
 <span class="mode-chip" id="modeLabel">DATOS DEL PROYECTO</span><h3>Comprueba cómo cambia la ocupación</h3>
 <p id="modeHelp">Consulta los datos de la API del proyecto o prueba la demo visual sin modificar la base de datos.</p>
@@ -112,7 +105,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #2b8cff;outline-offset:4p
  </div>
  <p id="authStatus" role="status">Comprobando opciones de acceso…</p>
 </section>
-<footer><div class="shell footer-inner"><span class="footer-brand">▰ CarPark</span><span>© 2026 CarPark · Proyecto académico</span><span>Fuente: SUMEM / Google My Maps · Datos del proyecto y demo visual</span></div><div class="shell legal-links" aria-label="Información legal"><button type="button" class="legal-link" data-legal="privacy">Privacidad</button><button type="button" class="legal-link" data-legal="cookies">Política de cookies</button><button type="button" class="legal-link" data-legal="settings">Configurar cookies</button></div></footer>
+<footer><div class="shell footer-inner"><span class="footer-brand">▰ CarPark</span><span>© 2026 CarPark · Proyecto académico</span><span>Fuente: SUMEM / Google My Maps · Datos del proyecto y demo visual</span></div><div class="shell legal-links" aria-label="Información legal"><button type="button" class="legal-link" data-legal="privacy">Política de privacidad</button><button type="button" class="legal-link" data-legal="notice">Aviso legal</button><button type="button" class="legal-link" data-legal="terms">Términos y condiciones</button><button type="button" class="legal-link" data-legal="cookies">Política de cookies</button></div></footer>
 
 <aside class="cookie-banner" id="cookieBanner" aria-label="Cookies y privacidad" hidden>
  <div class="cookie-copy"><strong>Tu privacidad, tú decides</strong><p>No añadimos cookies de publicidad ni analítica. Guardamos tu elección y, si lo aceptas, tus favoritos en este navegador. El mapa carga recursos de OpenStreetMap y Leaflet desde servicios externos. <button class="cookie-inline" data-legal="privacy">Privacidad</button> · <button class="cookie-inline" data-legal="cookies">Más sobre cookies</button>.</p></div>
@@ -122,21 +115,40 @@ a:focus-visible,button:focus-visible{outline:3px solid #2b8cff;outline-offset:4p
  <div class="legal-top"><h2 id="legalTitle">Privacidad</h2><button type="button" class="legal-close" id="closeLegal" aria-label="Cerrar información legal">×</button></div>
  <div class="legal-body">
   <section id="privacyPanel" hidden>
-   <p class="legal-date">Información de esta copia local · Actualizada el 10 de noviembre de 2026</p>
-   <h3>Sobre CarPark</h3><p>CarPark es un proyecto académico para consultar tramos de estacionamiento en El Masnou. Esta copia funciona en tu ordenador mediante un servidor local y no incluye registro, formularios de contacto ni pagos. El servidor consulta Supabase a través de /api/sitios. La página vuelve a consultar automáticamente los estados. La demo se ejecuta únicamente en el navegador y no escribe en Supabase.</p>
-   <h3>Qué información se utiliza</h3><p>Las búsquedas y los filtros se procesan en tu navegador. No solicitamos tu nombre, correo ni ubicación GPS. Los favoritos contienen identificadores de tramos y solo se conservan entre visitas si activas las preferencias opcionales.</p>
+   <p class="legal-date">Información sobre CarPark · Actualizada el 2 de diciembre de 2026</p>
+   <h3>Sobre CarPark</h3><p>CarPark es un proyecto académico para consultar tramos de estacionamiento en El Masnou. La web consulta el catálogo y los estados de Supabase a través de /api/sitios. El acceso a la cuenta es opcional para consultar el mapa. La página vuelve a consultar automáticamente los estados. La demo se ejecuta únicamente en el navegador y no escribe en Supabase.</p>
+   <h3>Qué información se utiliza</h3><p>Las búsquedas y los filtros se procesan en tu navegador. El mapa no solicita tu ubicación GPS. Si eliges iniciar sesión con un proveedor externo, Supabase Auth gestiona la sesión y utiliza los datos de cuenta que comparte ese proveedor. Los favoritos contienen identificadores de tramos y solo se conservan entre visitas si activas las preferencias opcionales.</p>
    <h3>Recursos y enlaces externos</h3><p>Para mostrar el mapa, tu navegador se conecta a OpenStreetMap; para cargar Leaflet, a unpkg. Estos proveedores reciben los datos técnicos de la conexión, como la dirección IP, el navegador y el recurso solicitado. La selección de calles en el mapa determina qué imágenes se solicitan. Estas conexiones se realizan al cargar el mapa y no dependen de la opción de guardar favoritos.</p><p>Al pulsar «Cómo llegar», se abre Google Maps con las coordenadas del tramo seleccionado. Google aplica sus propias condiciones y política de privacidad. No enviamos una posición GPS tuya.</p>
    <p><a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Privacidad de OpenStreetMap</a> · <a href="https://unpkg.com" target="_blank" rel="noopener noreferrer">Información de unpkg</a> · <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a></p>
-   <h3>Conservación y control</h3><p>Tu elección sobre preferencias caduca a los 180 días y se comprueba al abrir la web. Los favoritos se mantienen hasta que los elimines, rechaces las preferencias o borres los datos del navegador. Puedes cambiar tu elección en «Configurar cookies», al pie de la página.</p><p>Sin permiso para conservar favoritos, puedes seguir guardándolos temporalmente mientras esta página permanezca abierta. No instalamos herramientas de seguimiento ni creamos perfiles publicitarios.</p>
-   <h3>Cómo eliminar tus datos locales</h3><p>Abre «Configurar cookies» y pulsa «Borrar mis datos locales» para eliminar los favoritos y la elección guardada de CarPark. También puedes borrar los datos de este sitio desde tu navegador. Las peticiones ya enviadas a proveedores externos no se eliminan con esta acción.</p>
+   <h3>Conservación y control</h3><p>Tu elección sobre preferencias caduca a los 180 días y se comprueba al abrir la web. Los favoritos se mantienen hasta que los elimines, rechaces las preferencias o borres los datos del navegador. Puedes configurar tus preferencias desde el aviso inicial.</p><p>Sin permiso para conservar favoritos, puedes seguir guardándolos temporalmente mientras esta página permanezca abierta. No instalamos herramientas de seguimiento ni creamos perfiles publicitarios.</p>
+   <h3>Cómo eliminar tus datos locales</h3><p>Para borrar los favoritos y volver a abrir el aviso inicial, elimina los datos locales de este sitio desde la configuración de tu navegador. Las peticiones ya enviadas a proveedores externos no se eliminan con esta acción.</p>
+  </section>
+  <section id="noticePanel" hidden>
+   <p class="legal-date">Aviso legal · Actualizado el 2 de diciembre de 2026</p>
+   <h3>1. Identificación del titular</h3>
+   <p>CarPark es un proyecto académico de demostración para consultar información sobre tramos de estacionamiento en El Masnou. No es, en esta versión, una plataforma comercial ni un servicio oficial de gestión del estacionamiento.</p>
+   <h3>2. Objeto</h3><p>Este sitio permite visualizar tramos de estacionamiento y consultar estados de ocupación recibidos por el sistema de demostración. La información se ofrece con fines informativos y académicos.</p>
+   <h3>3. Propiedad intelectual</h3><p>Los elementos propios de diseño, textos y código de CarPark pertenecen a sus respectivos autores o titulares. Los mapas, bibliotecas, datos y recursos de terceros conservan sus propias licencias y condiciones de uso. La cartografía puede incluir atribución a OpenStreetMap y se muestra mediante Leaflet.</p>
+   <h3>4. Responsabilidad</h3><p>El titular no garantiza la disponibilidad continua, ausencia de errores ni actualización en tiempo real de todos los datos. La información puede estar incompleta, retrasada o no disponible. El uso del sitio no sustituye la señalización vial, las indicaciones municipales ni las normas de estacionamiento aplicables.</p>
+   <h3>5. Enlaces externos</h3><p>Este sitio puede enlazar con servicios de terceros, como OpenStreetMap, unpkg y Google Maps. El acceso a esos servicios se rige por sus propias condiciones y políticas. CarPark no controla sus contenidos ni sus prácticas.</p>
+  </section>
+  <section id="termsPanel" hidden>
+   <p class="legal-date">Términos y condiciones · Actualizado el 2 de diciembre de 2026</p>
+   <h3>1. Aceptación y finalidad</h3><p>El acceso y uso de CarPark implica aceptar estas condiciones. CarPark es una herramienta académica e informativa para visualizar tramos de estacionamiento y estados de ocupación en El Masnou. No ofrece reservas, pagos, vigilancia ni garantía de disponibilidad de plazas.</p>
+   <h3>2. Uso adecuado</h3><p>La persona usuaria se compromete a utilizar la web de forma lícita, no interferir en su funcionamiento, no intentar acceder sin autorización a sus sistemas y no utilizar la información para perjudicar a terceros.</p>
+   <h3>3. Exactitud de la información</h3><p>Los estados de ocupación pueden proceder de datos de demostración, simulaciones o la API del proyecto y podrían no reflejar la situación real en la calle. Antes de estacionar, comprueba siempre la señalización y las restricciones vigentes. La visualización de una plaza como libre no garantiza que esté disponible al llegar.</p>
+   <h3>4. Disponibilidad y cambios</h3><p>El sitio se facilita «tal cual» y puede sufrir interrupciones, errores, cambios o dejar de estar disponible sin previo aviso. Las funciones pueden modificarse o retirarse durante el desarrollo del proyecto.</p>
+   <h3>5. Servicios de terceros</h3><p>El mapa y determinados recursos dependen de proveedores externos. Su disponibilidad, contenidos y condiciones no están bajo el control de CarPark. El uso de Google Maps u otros enlaces externos queda sujeto a las condiciones de cada proveedor.</p>
+   <h3>6. Responsabilidad de la persona usuaria</h3><p>La persona usuaria es responsable de comprobar las normas de estacionamiento aplicables y de tomar sus propias decisiones. CarPark no debe utilizarse como única fuente para decidir dónde estacionar ni para situaciones que requieran información garantizada o de emergencia.</p>
+   <h3>7. Protección de datos</h3><p>El tratamiento de la información y el almacenamiento opcional de favoritos se explican en la <button class="cookie-inline" data-legal="privacy">Política de privacidad</button> y la <button class="cookie-inline" data-legal="cookies">Política de cookies</button>.</p>
+   <h3>8. Legislación aplicable</h3><p>Estas condiciones se interpretarán conforme a la legislación española que resulte aplicable, sin perjuicio de los derechos irrenunciables que correspondan a las personas consumidoras cuando proceda.</p>
   </section>
   <section id="cookiesPanel" hidden>
    <p class="legal-date">Cookies y almacenamiento del navegador · 10 de noviembre de 2026</p>
    <p>Esta copia no crea cookies HTTP propias. Utiliza <strong>localStorage</strong>, un almacenamiento del navegador distinto de las cookies, para estas funciones:</p>
    <div class="legal-table-wrap"><table class="legal-table"><thead><tr><th>Elemento</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody><tr><td><code>carpark_privacy_v1</code></td><td>Recordar si permites conservar favoritos. Se guarda al elegir.</td><td>180 días; caducidad comprobada al abrir la web.</td></tr><tr><td><code>carpark_favorites</code></td><td>Conservar los tramos favoritos. Opcional, solo si lo permites.</td><td>Hasta su eliminación o la retirada del permiso; se retira al comprobar una elección caducada.</td></tr></tbody></table></div>
    <p>No añadimos servicios de publicidad o medición de audiencia. Los servicios externos del mapa y de la librería reciben peticiones de red y pueden utilizar sus propios mecanismos técnicos o de caché, sujetos a sus políticas. «Rechazar opcionales» desactiva la conservación de favoritos; no bloquea las conexiones necesarias para mostrar el mapa.</p>
-   <h3>Aceptar, rechazar o cambiar</h3><p>Puedes aceptar o rechazar las preferencias desde el aviso inicial, sin impedir la consulta del mapa. Reabre los ajustes desde «Configurar cookies» para cambiar la decisión. Si tu navegador impide el almacenamiento, la elección solo se aplica mientras la página esté abierta.</p>
-   <button class="cookie-action" data-legal="settings">Abrir configuración</button>
+   <h3>Aceptar, rechazar o cambiar</h3><p>Puedes aceptar o rechazar las preferencias desde el aviso inicial, sin impedir la consulta del mapa. Los ajustes están disponibles desde el aviso inicial. Si tu navegador impide el almacenamiento, la elección solo se aplica mientras la página esté abierta.</p>
   </section>
   <section id="settingsPanel" hidden>
    <p>Elige qué puede conservar CarPark en este navegador. No usamos publicidad ni analítica.</p>
@@ -174,12 +186,10 @@ function drawMarkers(matching){
  if(!markerLayer)return;
  markerLayer.clearLayers();
  matching.filter(validLocation).forEach(s=>{
-  const state=s.estado==='libre'?'available':s.estado==='ocupado'?'unavailable':'unconfirmed';
-  const symbol=s.estado==='libre'?'✓':s.estado==='ocupado'?'×':'?';
   const title=(s.direccion||s.nombre||s.id)+' · '+stateText(s);
   const icon=L.divIcon({
-   className:'parking-map-icon',iconSize:[36,44],iconAnchor:[18,44],tooltipAnchor:[0,-47],
-   html:`<span class="parking-pin ${state} ${selected===s.id?'is-selected':''}" aria-hidden="true"><span class="parking-pin-letter">P</span><span class="parking-pin-status">${symbol}</span></span>`
+   className:'parking-map-marker',iconSize:[34,34],iconAnchor:[17,17],tooltipAnchor:[0,-19],
+   html:`<span class="parking-map-p ${selected===s.id?'is-selected':''}" aria-hidden="true">P</span>`
   });
   const marker=L.marker([s.latitud,s.longitud],{icon,title,alt:title,keyboard:true,
    riseOnHover:true,zIndexOffset:selected===s.id?1000:0}).addTo(markerLayer);
@@ -210,10 +220,10 @@ function choosePrivacy(allowed){
  render();toast(allowed?'Preferencias guardadas: favoritos activados':'Preferencias guardadas: solo lo necesario');
 }
 function openLegal(panel){
- const names={privacy:'Política de privacidad',cookies:'Política de cookies',settings:'Configurar cookies'};
+ const names={privacy:'Política de privacidad',notice:'Aviso legal',terms:'Términos y condiciones',cookies:'Política de cookies',settings:'Configurar cookies'};
  if(!names[panel])return;
  $('legalTitle').textContent=names[panel];
- ['privacy','cookies','settings'].forEach(name=>$(name+'Panel').hidden=name!==panel);
+ ['privacy','notice','terms','cookies','settings'].forEach(name=>$(name+'Panel').hidden=name!==panel);
  $('allowFavorites').checked=!!privacyChoice?.favorites;
  if(!$('legalDialog').open)$('legalDialog').showModal();
  $('legalDialog').scrollTop=0;
@@ -248,7 +258,7 @@ function renderDetail(){
  if(validLocation(s))$('routeBtn').href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.latitud+','+s.longitud)}`;
 }
 const localSpots = [{"id": "EM-ZB-PUERTO-RICO", "nombre": "Zona blava · Puerto Rico", "direccion": "Puerto Rico", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.481523233333334, "longitud": 2.3284119000000003, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3269314, 41.481197], [2.328723, 41.4815849], [2.3295813, 41.4817878]]}}, {"id": "EM-ZB-PERE-GRAU", "nombre": "Zona blava · Pere Grau", "direccion": "Pere Grau", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.480202399999996, "longitud": 2.32165, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3209285, 41.4800195], [2.3223715, 41.4803853]]}}, {"id": "EM-ZB-SANT-FELIP", "nombre": "Zona blava · St Felip", "direccion": "St Felip", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.48032096666666, "longitud": 2.320775633333333, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3192387, 41.4798869], [2.3207837, 41.4803491], [2.3223045, 41.4807269]]}}, {"id": "EM-ZB-MESTRES-VILLA", "nombre": "Zona blava · Mestres Villà", "direccion": "Mestres Villà", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.48038125, "longitud": 2.31945335, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3190242, 41.4802647], [2.3198825, 41.4804978]]}}, {"id": "EM-ZB-SANT-MIQUEL", "nombre": "Zona blava · St Miquel", "direccion": "St Miquel", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.48108855, "longitud": 2.3175382, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3187559, 41.481402], [2.3163205, 41.4807751]]}}, {"id": "EM-ZB-PINTOR-DOMENEC", "nombre": "Zona blava · Pintor Domènech", "direccion": "Pintor Domènech", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.4825414, "longitud": 2.3191099, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3192494, 41.482891], [2.3189704, 41.4821918]]}}, {"id": "EM-ZB-JOAN-MARAGALL", "nombre": "Zona blava · Joan Maragall", "direccion": "Joan Maragall", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.481061350000004, "longitud": 2.32699105, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3269314, 41.481197], [2.3270507, 41.4809257]]}}, {"id": "EM-ZB-CAN-GAIO", "nombre": "Zona blava · Torrent de Can Gaio", "direccion": "Torrent de Can Gaio", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.4833113, "longitud": 2.3285279, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3281296, 41.4832108], [2.3289262, 41.4834118]]}}, {"id": "EM-ZB-PLACA-OCATA", "nombre": "Zona blava · Plaça Ocata", "direccion": "Plaça Ocata", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.48117535, "longitud": 2.32225695, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3216226, 41.4810226], [2.3228913, 41.4813281]]}}, {"id": "EM-ZB-PRIMER-MAIG", "nombre": "Zona blava · St. Miquel/Primer de Maig", "direccion": "St. Miquel/Primer de Maig", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.4794449, "longitud": 2.3110095999999998, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3104921, 41.4791896], [2.3113397, 41.4794187], [2.311197, 41.4797264]]}}, {"id": "EM-ZB-AMADEU-I", "nombre": "Zona blava · Amadeu I", "direccion": "Amadeu I", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.47912803333333, "longitud": 2.305312966666667, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3051386, 41.4793712], [2.3052996, 41.4790959], [2.3055007, 41.478917]]}}, {"id": "EM-ZB-NAVARRA", "nombre": "Zona blava · Navarra", "direccion": "Navarra", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.48136323333333, "longitud": 2.3174595, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3187452, 41.4817075], [2.3174416, 41.4813579], [2.3161917, 41.4810243]]}}, {"id": "EM-ZB-ROMA-FABRA", "nombre": "Zona blava · Romà Fabra", "direccion": "Romà Fabra", "zona": "El Masnou parquings", "estado": "desconocido", "latitud": 41.481434300000004, "longitud": 2.3159564, "ultima_actualizacion": null, "tipo_ubicacion": "tramo", "fuente_url": "https://www.google.com/maps/d/viewer?mid=1kat7R6rgPvW5CaKGRf9cbbzaefyLxbc", "geometria": {"type": "LineString", "coordinates": [[2.3163205, 41.4807751], [2.3155923, 41.4820935]]}}];
-let mode='mqtt', demoTimer=null, demoPaused=false, demoStep=0, stream=null;
+let mode='mqtt', demoTimer=null, demoPaused=false, stream=null;
 let changes=[], lastChanged=null, lastChangedAt=0;
 function renderBoard(){
  const matching=visibleSpots();
@@ -273,14 +283,14 @@ function updateMode(){
  $('modeHelp').textContent=mode==='demo'?'Los 13 tramos son los del proyecto. Sus estados son simulados y cambian solos. Puedes pausarlos y probar un cambio manual.':'Consulta la API del proyecto cada 5 segundos. La demo visual funciona por separado y no escribe en la base de datos. La conexión MQTT se puede probar en la carpeta CarPark-MQTT-Local.';
 }
 function startDemo(){
- stream?.close();stream=null;clearInterval(demoTimer);clearTimeout(apiTimer);apiRequest?.abort();apiGeneration++;mode='demo';demoPaused=false;demoStep=0;resetLog();
- spots=localSpots.map((s,i)=>({...s,estado:i%3===0?'ocupado':'libre',origen:'demo',ultima_actualizacion:new Date().toISOString()}));
+ stream?.close();stream=null;clearInterval(demoTimer);clearTimeout(apiTimer);apiRequest?.abort();apiGeneration++;mode='demo';demoPaused=false;resetLog();
+ spots=localSpots.map(s=>({...s,estado:Math.random()<0.5?'ocupado':'libre',origen:'demo',ultima_actualizacion:new Date().toISOString()}));
  $('pauseDemo').textContent='Pausar cambios';updateMode();render();scheduleDemo();
  $('connectionStatus').textContent='DEMO VISUAL · Cambios automáticos activados · Sin conexión a sensores ni a MQTT';
 }
 function scheduleDemo(){
  clearInterval(demoTimer);if(demoPaused||mode!=='demo')return;
- demoTimer=setInterval(()=>{const s=spots[demoStep++%spots.length];setDemoState(s.id,s.estado==='libre'?'ocupado':'libre');},Number($('demoSpeed').value));
+ demoTimer=setInterval(()=>{const s=spots[Math.floor(Math.random()*spots.length)];setDemoState(s.id,s.estado==='libre'?'ocupado':'libre');},Number($('demoSpeed').value));
 }
 function setDemoState(id,estado){
  if(mode!=='demo')return;
@@ -335,7 +345,7 @@ window.addEventListener('pageshow',event=>{if(event.persisted){if(mode==='demo')
 $('search').addEventListener('input',render);$('freeOnly').addEventListener('change',render);
 $('resetBtn').addEventListener('click',()=>{$('search').value='';$('freeOnly').checked=false;selected=null;render();fitMap();});
 $('closeDetail').addEventListener('click',()=>{selected=null;render();});
-$('favoriteBtn').addEventListener('click',()=>{if(!selected)return;favorites=favorites.includes(selected)?favorites.filter(id=>id!==selected):[...favorites,selected];persist();render();toast(privacyChoice?.favorites?'Favoritos actualizados':'Favorito de esta sesión. Activa su conservación en Configurar cookies.');});
+$('favoriteBtn').addEventListener('click',()=>{if(!selected)return;favorites=favorites.includes(selected)?favorites.filter(id=>id!==selected):[...favorites,selected];persist();render();toast(privacyChoice?.favorites?'Favoritos actualizados':'Favorito guardado solo durante esta sesión.');});
 $('menuBtn').addEventListener('click',()=>{const open=$('navlinks').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(open));});
 document.querySelectorAll('.navlinks a').forEach(link=>link.addEventListener('click',()=>{$('navlinks').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');}));
 document.querySelectorAll('[data-legal]').forEach(button=>button.addEventListener('click',()=>openLegal(button.dataset.legal)));
